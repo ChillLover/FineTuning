@@ -1,0 +1,22 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+          - driver: nvidia
+            capabilities: ["gpu"]
+            count: all
+    ports: 
+      - "11434:11434"
+    environment:
+      - OLLAMA_HOST=0.0.0.0:11434
+      - OLLAMA_MODELS=/models
+    volumes:
+      - ./merged_model/Merged_Model-8.2B-F16.gguf:/models/my_model.gguf
+      - ./Modefile:/tmp/Modefile
+      - ./run_ollama.sh:/tmp/run_ollama.sh
+    entrypoint: ["/bin/bash", "-c", "/tmp/run_ollama.sh"]

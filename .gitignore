@@ -1,0 +1,13 @@
+.env
+test.csv
+train.csv
+X_test.csv
+X_train.csv
+.conda
+.vscode
+docs
+merged_model
+offload
+ollama_models
+result
+trained_model

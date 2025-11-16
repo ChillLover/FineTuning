@@ -1,0 +1,3 @@
+FROM /models/my_model.gguf
+
+SYSTEM """You are a left party assistant"""
